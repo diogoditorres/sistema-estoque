@@ -1,36 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📦 Sistema de Estoque e Gestão de Vendas
 
-## Getting Started
+Um sistema web completo e responsivo para gestão de materiais, controle de entradas/saídas, auditoria de movimentações e análise financeira. Construído com foco em performance e usabilidade (UX).
 
-First, run the development server:
+## ✨ Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+* **🔐 Controle de Acesso (Login por PIN):**
+  * **Gerente (PIN: 1234):** Acesso total a painéis financeiros, edições, histórico e exclusões.
+  * **Vendedor (PIN: 0000):** Acesso restrito apenas à área de vendas de produtos.
+* **📦 Gestão de Produtos (CRUD):** Cadastro com controle de estoque mínimo, preços, categorias e unidades de medida.
+* **🛒 Fluxo de Caixa (Entradas e Saídas):** Registro de vendas para clientes e compras de fornecedores.
+* **🛡️ Histórico Imutável (Auditoria):** Trilha completa de tudo que acontece no sistema. Bloqueio contra exclusão de produtos que já possuem histórico.
+* **📊 Dashboard Financeiro:** Painel gerencial com cálculo de lucro bruto, total faturado, alertas de estoque baixo e gráfico dinâmico dos últimos 7 dias.
+* **🔍 Busca e Filtros:** Pesquisa em tempo real por nome do produto e filtro inteligente por categorias.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tecnologias Utilizadas
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+* **Frontend:** React, Next.js 15, Tailwind CSS
+* **Backend:** Next.js API Routes (Serverless)
+* **Banco de Dados:** PostgreSQL (Hospedado na Neon Tech)
+* **Gráficos:** Recharts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Como rodar o projeto na sua máquina
 
-## Learn More
+1. Clone este repositório:
+   ```bash
+   git clone [https://github.com/SEU_USUARIO/sistema-estoque.git](https://github.com/diogoditorres/sistema-estoque.git)
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. Entre na pasta do projeto:
+   ```bash
+   cd sistema-estoque
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. Instale as dependências:
+   ```bash
+   npm install
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. Crie um arquivo `.env` na raiz do projeto e adicione a URL do seu banco de dados PostgreSQL:
+   ```text
+   DATABASE_URL="postgresql://usuario:senha@host/banco?sslmode=require"
+   ```
 
-## Deploy on Vercel
+5. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+6. Acesse `http://localhost:3000` no seu navegador.

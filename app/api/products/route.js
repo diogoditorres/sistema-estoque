@@ -1,38 +1,43 @@
-import { NextResponse } from 'next/server';
-import pool from '../../../lib/db';
+import { NextResponse } from "next/server";
+import pool from "../../../lib/db";
 
 export async function GET() {
+  const client = await pool.connect();
   try {
-    const client = await pool.connect();
-    const result = await client.query('SELECT * FROM products');
-    client.release();
-    return NextResponse.json(result.rows);
+    const result = await client.query(
+      "SELECT * FROM products ORDER BY id DESC",
+    );
+    return NextResponse.json(result.rows, { status: 200 });
   } catch (error) {
-    console.error('ERRO NO GET:', error); // <--- Vai mostrar o erro no terminal
     return NextResponse.json({ error: error.message }, { status: 500 });
+  } finally {
+    client.release();
   }
 }
 
 export async function POST(request) {
+  const client = await pool.connect();
   try {
     const body = await request.json();
-    const { name, price, stock, min_stock, unit } = body;
+    const { name, price, stock, min_stock, unit, category } = body;
 
-    const client = await pool.connect();
-    
     const query = `
-      INSERT INTO products (name, price, stock, min_stock, unit)
-      VALUES ($1, $2, $3, $4, $5)
-      RETURNING *;
+      INSERT INTO products (name, price, stock, min_stock, unit, category)
+      VALUES ($1, $2, $3, $4, $5, $6) RETURNING *
     `;
-    const values = [name, price, stock, min_stock, unit];
-    
-    const result = await client.query(query, values);
-    client.release();
+    const result = await client.query(query, [
+      name,
+      price,
+      stock,
+      min_stock,
+      unit,
+      category || "Geral",
+    ]);
 
     return NextResponse.json(result.rows[0], { status: 201 });
   } catch (error) {
-    console.error('ERRO NO POST:', error); // <--- Vai mostrar o erro no terminal
     return NextResponse.json({ error: error.message }, { status: 500 });
+  } finally {
+    client.release();
   }
 }
